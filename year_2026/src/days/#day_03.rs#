@@ -1,0 +1,86 @@
+use std::fs;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum GridItem {
+    Point,
+    Space,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Grid {
+    data: Vec<GridItem>,
+    height: usize,
+    width: usize,
+}
+
+impl Grid {
+    fn row(&self, row: usize) -> Option<Vec<GridItem>> {
+        let start = self.width * row;
+        let end = start + self.width;
+
+        if row >= self.height {
+            None
+        } else {
+            Some(self.data[start..end].to_vec())
+        }
+    }
+
+    fn get(&self, row: usize, col: usize) -> Option<&GridItem> {
+        self.data.get((row * self.width) + col)
+    }
+
+    fn check_possible_squares(&self, row: usize, col: usize) -> i32 {
+        let checked_corners: Vec<(usize, usize)> = Vec::new();
+
+        0
+    }
+}
+
+fn parse_file_to_grid() -> Grid {
+    let mut data: Vec<GridItem> = Vec::new();
+    let mut height: usize = 0;
+
+    let input_string = match fs::read_to_string("inputs/day_03.txt") {
+        Ok(string) => string,
+        Err(_) => "".to_string(),
+    };
+
+    for line in input_string.lines() {
+        line.chars().for_each(|char| match char {
+            '.' => data.push(GridItem::Space),
+            '#' => data.push(GridItem::Point),
+            _ => (),
+        });
+        height += 1
+    }
+
+    let width = if height == 0 { 0 } else { data.len() / height };
+
+    return Grid {
+        data,
+        height,
+        width,
+    };
+}
+
+pub fn part_1_solution() -> String {
+    let grid = parse_file_to_grid();
+    let mut squares = 0;
+    for row_index in 0..(grid.height - 1) {
+        let Some(row) = grid.row(row_index) else {
+            continue;
+        };
+
+        for (index, item) in row.into_iter().enumerate() {
+            if item == GridItem::Point {
+                squares += grid.check_possible_squares(row_index, index)
+            }
+        }
+    }
+
+    "This".to_string()
+}
+
+pub fn part_2_solution() -> String {
+    "That".to_string()
+}
