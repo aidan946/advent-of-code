@@ -1,0 +1,4 @@
+(executable
+ (public_name year_2025)
+ (name main)
+ (libraries days core))
